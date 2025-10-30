@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detector - Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="analyzer-page">
+    <div class="header">
+        <h1 onclick="window.location.href='index.html'" style="cursor: pointer;">Phishing Detector</h1>
+    </div>
+
+    <div class="analyzer-container">
+        <div class="input-section">
+            <h2>Enter URL to Analyze</h2>
+            <p class="info-text">🔍 Real-time threat intelligence • Multi-database scanning • AI-powered analysis</p>
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="urlInput" 
+                    placeholder="https://example.com" 
+                    class="url-input"
+                >
+            </div>
+            <button id="analyzeBtn" class="analyze-button">
+                <span class="button-text">Start Analyzing</span>
+                <span class="button-loader"></span>
+            </button>
+        </div>
+
+        <!-- Auto-coding animation section -->
+        <div id="codingSection" class="coding-section hidden">
+            <h3>🔍 Analyzing URL...</h3>
+            <div class="timer-display">
+                <span class="timer-label">Time Elapsed:</span>
+                <span id="analysisTimer" class="timer-value">0.0s</span>
+            </div>
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">analysis.log</span>
+                </div>
+                <div class="terminal-body">
+                    <pre id="codingText" class="coding-text"></pre>
+                    <span class="cursor">_</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results section -->
+        <div id="resultsSection" class="results-section hidden">
+            <h2>Analysis Results</h2>
+            
+            <!-- Safety Score Bar -->
+            <div class="safety-score-container">
+                <h3>Safety Score</h3>
+                <div class="score-bar-wrapper">
+                    <div class="score-bar">
+                        <div id="scoreBar" class="score-bar-fill"></div>
+                    </div>
+                    <div class="score-labels">
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+                        <span>6</span>
+                        <span>7</span>
+                        <span>8</span>
+                        <span>9</span>
+                        <span>10</span>
+                    </div>
+                </div>
+                <div id="scoreText" class="score-text"></div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4>🎯 Phishing Status</h4>
+                    <p id="phishingStatus" class="result-value"></p>
+                </div>
+
+                <div class="result-card">
+                    <h4>⚠️ Threat Level</h4>
+                    <p id="threatLevel" class="result-value"></p>
+                </div>
+
+                <div class="result-card">
+                    <h4>🌐 IP Address</h4>
+                    <p id="ipAddress" class="result-value"></p>
+                </div>
+
+                <div class="result-card">
+                    <h4>🔒 SSL/HTTPS</h4>
+                    <p id="sslStatus" class="result-value"></p>
+                </div>
+            </div>
+
+            <!-- Malicious Indicators -->
+            <div class="indicators-section">
+                <h3>Malicious Indicators Found</h3>
+                <ul id="indicatorsList" class="indicators-list"></ul>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h3>Recommendation</h3>
+                <p id="recommendation" class="recommendation-text"></p>
+            </div>
+
+            <button class="reset-button" onclick="resetAnalyzer()">
+                Analyze Another URL
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
